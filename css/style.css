@@ -29,6 +29,7 @@
   --body-sm: 400 16px/1.5 var(--font-primary);
   --body-s: 400 14px/1.5 var(--font-primary);
   --body-sm-letter: 0px;
+  font-size: 16px;
 }
 
 /* ---------- Reset ---------- */
@@ -41,15 +42,19 @@ body {
   margin: 0;
   /* font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; */
   color: #243b3a;
+  background: var(--green-200);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 /* ---------- Background like the screenshot ---------- */
 .page {
-  min-height: 100vh;
   display: grid;
   place-items: center;
   padding: 28px 16px;
-  background: var(--green-200);
+  flex: 1;
 }
 
 /* ---------- Card ---------- */
@@ -171,7 +176,9 @@ legend {
 .choice:has(input:checked) {
   border: 1px solid var(--green-600);
   background-color: var(--green-200);
-  /* box-shadow: 0 0 0 4px rgba(21, 123, 104, 0.1); */
+}
+.choice:hover {
+  border: 1px solid var(--green-600);
 }
 
 /* ---------- Consent ---------- */
@@ -205,13 +212,103 @@ legend {
   font: var(--body-md-bold);
   letter-spacing: var(--body-md-letter);
   cursor: pointer;
+  transition:
+    background-color 0.1s,
+    transform 0.1s;
 }
 
 .btn:hover {
-  filter: brightness(1.05);
+  background-color: var(--grey-900);
 }
 .btn:active {
   transform: translateY(1px);
+}
+
+.success-message {
+  position: fixed;
+  top: 20px;
+  opacity: 0;
+  padding: 16px 24px;
+  background-color: var(--grey-900);
+  width: min(500px, 90%);
+  height: auto;
+  color: white;
+  border-radius: 16px;
+}
+
+.success-message .md-title {
+  font: var(--body-md-bold);
+  letter-spacing: var(--body-md-letter);
+  color: white;
+  margin: 0 0 12px;
+  /* padding: 16px 0; */
+}
+
+.md-title img {
+  vertical-align: middle;
+}
+.success-message .body-md {
+  margin: 0;
+  color: white;
+  font: var(--body-sm);
+  text-align: left;
+}
+.success-message.show {
+  opacity: 1;
+}
+
+.attribution {
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 1rem;
+  color: rgb(94, 65, 27);
+  width: 100%;
+  font-weight: 500;
+}
+
+/* Links */
+.attribution a {
+  margin: 0 0.25rem;
+  text-decoration: none;
+  font-weight: 600;
+  color: rgb(230, 82, 28);
+  transition:
+    color 0.2s ease,
+    opacity 0.2s ease;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.attribution a:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+/* Separator dot */
+.separator {
+  margin: 0 0.5rem;
+  opacity: 0.6;
+}
+
+/* Year flicker effect */
+.year {
+  margin-left: 0.5rem;
+  font-weight: 900;
+  display: inline-block;
+  animation: flicker 1s step-end infinite;
+  color: rgb(219, 89, 42);
+}
+
+/* Flicker animation */
+@keyframes flicker {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
 }
 
 @media (max-width: 620px) {

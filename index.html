@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -19,6 +19,15 @@
   </head>
   <body>
     <main class="page">
+      <div class="success-message">
+        <h1 class="md-title">
+          <img src="./assets/images/icon-success-check.svg" alt="" /> &nbsp;
+          Message Sent !
+        </h1>
+        <p class="body-md">
+          Thank you for completing the form. we'll be in touch soon.
+        </p>
+      </div>
       <section class="card" aria-label="Contact form">
         <h1 class="title">Contact Us</h1>
 
@@ -44,7 +53,7 @@
           <div class="field">
             <label for="email">Email Address <span class="req">*</span></label>
             <input id="email" name="email" type="email" />
-            <span class="error">Please enter a valid email address</span>
+            <span class="error" id="email-err">This field is required</span>
           </div>
 
           <!-- Query Type -->
@@ -80,7 +89,7 @@
               <span class="req">*</span></span
             >
           </label>
-          <span class="error"
+          <span class="error" id="consent-error"
             >To submit this form , please consent to being contacted</span
           >
 
@@ -88,5 +97,17 @@
         </form>
       </section>
     </main>
+    <footer class="attribution">
+      <span class="separator" aria-hidden="true"> • </span>
+      Coded by
+      <a
+        href="https://www.frontendmentor.io/profile/yehudahason"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        @Yehuda Hason
+      </a>
+      <span class="year" aria-hidden="true"> 2026 </span>
+    </footer>
   </body>
 </html>
