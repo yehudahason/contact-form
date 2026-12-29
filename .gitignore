@@ -16,3 +16,7 @@
 .prettierignore
 
 .vscode/
+# Local test dependencies and artifacts
+node_modules/
+playwright-report/
+test-results/
