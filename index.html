@@ -3,111 +3,81 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- displays site properly based on user's device -->
-
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="./assets/images/favicon-32x32.png"
-    />
-
+    <meta name="description" content="Contact us with a general enquiry or support request." />
+    <link rel="icon" type="image/png" href="./assets/images/favicon-32x32.png" />
     <title>Frontend Mentor | Contact form</title>
-
     <link rel="stylesheet" href="./css/style.css" />
     <script src="./js/script.js" defer></script>
   </head>
   <body>
     <main class="page">
-      <div class="success-message">
-        <h1 class="md-title">
-          <img src="./assets/images/icon-success-check.svg" alt="" /> &nbsp;
-          Message Sent !
-        </h1>
-        <p class="body-md">
-          Thank you for completing the form. we'll be in touch soon.
+      <p id="form-feedback" class="sr-only" role="status" aria-atomic="true"></p>
+      <div class="success-message" role="status" aria-atomic="true"></div>
+      <template id="success-content">
+        <p class="toast-title">
+          <img src="./assets/images/icon-success-check.svg" alt="" width="20" height="21" />
+          Message Sent!
         </p>
-      </div>
-      <section class="card" aria-label="Contact form">
-        <h1 class="title">Contact Us</h1>
-
-        <form class="form" action="#" method="post">
-          <!-- First / Last -->
-          <div class="grid-2">
+        <p>Thanks for completing the form. We'll be in touch soon!</p>
+      </template>
+      <section class="card" aria-labelledby="contact-title">
+        <h1 id="contact-title" class="title">Contact Us</h1>
+        <form class="form" method="post" novalidate>
+          <div class="grid-2 name-grid">
             <div class="field">
-              <label for="firstName"
-                >First Name <span class="req">*</span></label
-              >
-              <input id="firstName" name="firstName" type="text" />
-              <span class="error">This field is required</span>
+              <label for="firstName">First Name <span class="req" aria-hidden="true">*</span></label>
+              <input id="firstName" name="firstName" type="text" autocomplete="given-name" required />
+              <p class="error" id="first-name-error" hidden>This field is required</p>
             </div>
-
             <div class="field">
-              <label for="lastName">Last Name <span class="req">*</span></label>
-              <input id="lastName" name="lastName" type="text" />
-              <span class="error">This field is required</span>
+              <label for="lastName">Last Name <span class="req" aria-hidden="true">*</span></label>
+              <input id="lastName" name="lastName" type="text" autocomplete="family-name" required />
+              <p class="error" id="last-name-error" hidden>This field is required</p>
             </div>
           </div>
 
-          <!-- Email -->
           <div class="field">
-            <label for="email">Email Address <span class="req">*</span></label>
-            <input id="email" name="email" type="email" />
-            <span class="error" id="email-err">This field is required</span>
+            <label for="email">Email Address <span class="req" aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+            <p class="error" id="email-err" hidden>This field is required</p>
           </div>
 
-          <!-- Query Type -->
           <fieldset class="fieldset">
-            <legend>Query Type <span class="req">*</span></legend>
-
-            <div class="grid-2">
+            <legend>Query Type <span class="req" aria-hidden="true">*</span></legend>
+            <div class="grid-2 query-grid">
               <label class="choice">
-                <input type="radio" name="queryType" value="general" />
+                <input type="radio" name="queryType" value="general" required />
                 <span>General Enquiry</span>
               </label>
-
               <label class="choice">
-                <input type="radio" name="queryType" value="support" />
+                <input type="radio" name="queryType" value="support" required />
                 <span>Support Request</span>
               </label>
-              <span class="error">Please select a query type</span>
             </div>
+            <p class="error" id="query-error" hidden>Please select a query type</p>
           </fieldset>
 
-          <!-- Message -->
           <div class="field">
-            <label for="message">Message <span class="req">*</span></label>
-            <textarea id="message" name="message" rows="6"></textarea>
-            <span class="error">This field is required</span>
+            <label for="message">Message <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" rows="4" required></textarea>
+            <p class="error" id="message-error" hidden>This field is required</p>
           </div>
 
-          <!-- Consent -->
-          <label class="consent">
-            <input type="checkbox" name="consent" />
-            <span
-              >I consent to being contacted by the team
-              <span class="req">*</span></span
-            >
-          </label>
-          <span class="error" id="consent-error"
-            >To submit this form , please consent to being contacted</span
-          >
+          <div class="consent-field">
+            <label class="consent">
+              <input type="checkbox" name="consent" required />
+              <span>I consent to being contacted by the team <span class="req" aria-hidden="true">*</span></span>
+            </label>
+            <p class="error" id="consent-error" hidden>To submit this form, please consent to being contacted</p>
+          </div>
 
           <button class="btn" type="submit">Submit</button>
         </form>
       </section>
     </main>
     <footer class="attribution">
-      <span class="separator" aria-hidden="true"> • </span>
-      Coded by
-      <a
-        href="https://www.frontendmentor.io/profile/yehudahason"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        @Yehuda Hason
-      </a>
-      <span class="year" aria-hidden="true"> 2026 </span>
+      Coded by <a href="https://www.frontendmentor.io/profile/yehudahason" target="_blank" rel="noopener noreferrer">@Yehuda Hason</a>
+      <span class="year">2026</span>
     </footer>
   </body>
 </html>

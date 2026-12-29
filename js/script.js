@@ -1,109 +1,122 @@
 const form = document.querySelector(".form");
 const successMessage = document.querySelector(".success-message");
-// inputs
+const successContent = document.getElementById("success-content");
+const feedback = document.getElementById("form-feedback");
 const firstName = document.getElementById("firstName");
 const lastName = document.getElementById("lastName");
 const email = document.getElementById("email");
 const message = document.getElementById("message");
-const queryRadios = document.querySelectorAll('input[name="queryType"]');
-const consent = document.querySelector('input[name="consent"]');
-const consentError = document.getElementById("consent-error");
+const queryRadios = Array.from(form.elements.queryType);
+const consent = form.elements.consent;
 
-firstName.addEventListener("input", validator);
-lastName.addEventListener("input", validator);
-email.addEventListener("input", validator);
-message.addEventListener("input", validator);
-queryRadios.forEach((q) => q.addEventListener("input", validator));
-consent.addEventListener("input", validator);
+const requiredMessage = "This field is required";
+const fields = [
+  {
+    controls: [firstName],
+    error: document.getElementById("first-name-error"),
+    validate: () => firstName.value.trim() ? "" : requiredMessage,
+  },
+  {
+    controls: [lastName],
+    error: document.getElementById("last-name-error"),
+    validate: () => lastName.value.trim() ? "" : requiredMessage,
+  },
+  {
+    controls: [email],
+    error: document.getElementById("email-err"),
+    validate: () => {
+      if (!email.value.trim()) return requiredMessage;
+      return email.validity.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())
+        ? "Please enter a valid email address"
+        : "";
+    },
+  },
+  {
+    controls: queryRadios,
+    error: document.getElementById("query-error"),
+    validate: () => queryRadios.some(radio => radio.checked) ? "" : "Please select a query type",
+  },
+  {
+    controls: [message],
+    error: document.getElementById("message-error"),
+    validate: () => message.value.trim() ? "" : requiredMessage,
+  },
+  {
+    controls: [consent],
+    error: document.getElementById("consent-error"),
+    validate: () => consent.checked ? "" : "To submit this form, please consent to being contacted",
+  },
+];
 
-//fieldset errors
-const queryError = document.querySelector(".fieldset .error");
+let submitted = false;
+let toastTimer;
 
-// email error span
-const emailErr = document.getElementById("email-err");
+function setError(field, errorMessage) {
+  field.error.hidden = !errorMessage;
+  if (errorMessage) field.error.textContent = errorMessage;
 
-// helpers
-function showError(element) {
-  element.parentElement.classList.add("error-active");
-}
-
-function hideError(element) {
-  element.parentElement.classList.remove("error-active");
-}
-
-// simple email validation
-function isEmailValid(value) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-}
-
-let isValid;
-
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  // Submit if valid
-  validator(e);
-  if (isValid) {
-    successMessage.classList.add("show");
-    form.reset();
-    setTimeout(() => {
-      successMessage.classList.remove("show");
-    }, 5000);
+  for (const control of field.controls) {
+    if (errorMessage) {
+      control.setAttribute("aria-invalid", "true");
+      control.setAttribute("aria-describedby", field.error.id);
+    } else {
+      control.removeAttribute("aria-invalid");
+      control.removeAttribute("aria-describedby");
+    }
   }
+}
+
+function hideSuccess() {
+  clearTimeout(toastTimer);
+  successMessage.replaceChildren();
+}
+
+function showSuccess() {
+  hideSuccess();
+  successMessage.append(successContent.content.cloneNode(true));
+  toastTimer = setTimeout(hideSuccess, 10000);
+}
+
+for (const field of fields) {
+  for (const control of field.controls) {
+    const event = control.type === "radio" || control.type === "checkbox" ? "change" : "input";
+    control.addEventListener(event, () => {
+      hideSuccess();
+      feedback.textContent = "";
+      // Only reveal validation errors after the user tries to submit.
+      if (submitted) setError(field, field.validate());
+    });
+  }
+}
+
+// Dismiss the toast when the next interaction moves focus into the form;
+// it must not cover a keyboard user's focused control.
+form.addEventListener("focusin", () => {
+  if (successMessage.hasChildNodes()) hideSuccess();
 });
 
-function validator(e) {
-  isValid = true;
-  // First name
-  if (firstName.value.trim() === "") {
-    showError(firstName);
-    isValid = false;
-  } else {
-    hideError(firstName);
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  hideSuccess();
+  submitted = true;
+  const invalidFields = [];
+
+  for (const field of fields) {
+    const errorMessage = field.validate();
+    setError(field, errorMessage);
+    if (errorMessage) invalidFields.push(field);
   }
 
-  // Last name
-  if (lastName.value.trim() === "") {
-    showError(lastName);
-    isValid = false;
-  } else {
-    hideError(lastName);
+  if (invalidFields.length) {
+    const count = invalidFields.length;
+    feedback.textContent = `Please correct ${count} ${count === 1 ? "field" : "fields"} before submitting.`;
+    invalidFields[0].controls[0].focus();
+    return;
   }
 
-  // Email
-  if (email.value.trim() === "") {
-    showError(email);
-    isValid = false;
-  } else if (!isEmailValid(email.value.trim())) {
-    emailErr.textContent = "Please enter a valid email address";
-    showError(email);
-    isValid = false;
-  } else {
-    hideError(email);
-    emailErr.textContent = "This field is required";
-  }
-
-  // Query type (radio)
-  const querySelected = [...queryRadios].some((radio) => radio.checked);
-  if (!querySelected) {
-    queryError.style.visibility = "visible";
-    isValid = false;
-  } else {
-    queryError.style.visibility = "hidden";
-  }
-
-  // Message
-  if (message.value.trim() === "") {
-    showError(message);
-    isValid = false;
-  } else {
-    hideError(message);
-  }
-
-  // Consent
-  if (!consent.checked) {
-    consentError.style.visibility = "visible";
-    isValid = false;
-  } else {
-    consentError.style.visibility = "hidden";
-  }
-}
+  feedback.textContent = "";
+  form.reset();
+  for (const field of fields) setError(field, "");
+  submitted = false;
+  showSuccess();
+});
